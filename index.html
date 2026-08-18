@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4efe7" />
+    <title>vorbește — Romanian reading desk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">v<span>·</span></div>
+        <div>
+          <p class="eyebrow">a Romanian reading desk</p>
+          <h1>vorbește</h1>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="live-dot"></span>
+        <span>local workspace</span>
+        <span class="meta-divider"></span>
+        <span id="languagePairMeta">RO <b>→</b> EN</span>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <aside class="source-panel panel-card">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">01 / bring a text</p>
+            <h2>Your reading</h2>
+          </div>
+          <span class="tiny-label">TXT</span>
+        </div>
+        <p class="panel-intro" id="sourcePanelIntro">Paste a short Romanian passage here, or open a plain-text file to start reading.</p>
+        <div class="language-switcher">
+          <div class="language-switcher-head"><label for="languagePair">TRANSLATION PAIR</label><span id="languageDictionaryBadge">WTY DICTIONARY</span></div>
+          <select id="languagePair" aria-label="Translation language pair">
+            <option value="ro-en">Romanian → English</option>
+            <option value="en-uk">English → Ukrainian</option>
+          </select>
+          <p id="languagePairHint">Romanian dictionary definitions and English translations.</p>
+        </div>
+        <div class="input-wrap">
+          <textarea id="sourceInput" spellcheck="false" aria-label="Romanian text input"></textarea>
+          <span class="char-count" id="charCount">0 chars</span>
+        </div>
+        <div class="source-actions">
+          <button class="button button-primary" id="readButton">Read text <span>↗</span></button>
+          <button class="button button-quiet" id="sampleButton">Try sample</button>
+        </div>
+        <label class="drop-zone" id="dropZone" for="fileInput">
+          <input id="fileInput" type="file" accept=".txt,text/plain" />
+          <span class="drop-icon">↑</span>
+          <span><b>Open a TXT file</b><small>or drop it here</small></span>
+        </label>
+        <div class="tip-card">
+          <span class="tip-icon">✦</span>
+          <p><b>Reading tip</b><br />Hover for a quick gloss. Drag across a sentence for the natural translation.</p>
+        </div>
+      </aside>
+
+      <section class="reading-panel" aria-label="Romanian reading surface">
+        <div class="section-kicker">
+          <p class="eyebrow">02 / the reading surface</p>
+          <span class="reading-state" id="readingState">sample passage</span>
+        </div>
+        <article class="paper" id="paper">
+          <div class="paper-topline"><span id="paperLanguage">NOTES IN ROMANIAN</span><span id="wordCount">— words</span></div>
+          <div id="readingContent" class="reading-content" tabindex="0"></div>
+          <div class="paper-footer"><span>select a phrase or sentence to translate</span><span class="page-number">01</span></div>
+        </article>
+        <div class="reading-legend">
+          <span><i class="legend-swatch phrase"></i> phrase detected</span>
+          <span><i class="legend-swatch selection"></i> selected text</span>
+          <span class="selection-hint">Tip: you can select across line breaks</span>
+        </div>
+      </section>
+
+      <aside class="inspector-panel" aria-live="polite">
+        <div class="panel-heading inspector-heading">
+          <div>
+            <p class="eyebrow">03 / your gloss</p>
+            <h2>Inspector</h2>
+          </div>
+          <span class="inspector-pulse">●</span>
+        </div>
+        <div id="inspectorEmpty" class="inspector-empty">
+          <div class="empty-orbit"><span>?</span></div>
+          <h3>Choose something<br />from the page</h3>
+          <p id="inspectorEmptyDescription">Words, phrases, and full sentences will appear here with their English meaning.</p>
+        </div>
+        <div id="inspectorResult" class="inspector-result hidden">
+          <div class="result-type" id="resultType">WORD GLOSS</div>
+          <div class="result-source" id="resultSource">from your reading</div>
+          <div class="result-rom" id="resultRomanian"></div>
+          <div class="result-english" id="resultEnglish"></div>
+          <div class="result-note" id="resultNote"></div>
+          <div id="selectionLock" class="selection-lock hidden"><span class="selection-lock-dot"></span><span>selection locked &middot; hover paused</span></div>
+          <div id="breakdownBlock" class="breakdown-block hidden">
+            <div class="subheading"><span>WORD BY WORD</span><span id="breakdownCount">—</span></div>
+            <div id="breakdownList" class="breakdown-list"></div>
+          </div>
+          <div class="result-actions">
+            <a id="dictionaryLink" href="https://dexonline.ro" target="_blank" rel="noreferrer">Open in dexonline ↗</a>
+            <button id="clearSelection" class="clear-button">clear</button>
+          </div>
+        </div>
+        <div class="inspector-footnote"><span class="status-dot"></span><span id="networkStatus">translation ready</span></div>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <span id="footerLanguageMeta">made for close reading · Romanian / English</span>
+      <span><a href="https://dexonline.ro" target="_blank" rel="noreferrer">dictionary: dexonline</a><i></i><a href="https://mymemory.translated.net/doc/spec.php" target="_blank" rel="noreferrer">translation: MyMemory</a></span>
+    </footer>
+    <div id="toast" class="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
