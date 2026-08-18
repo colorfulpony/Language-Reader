@@ -74,9 +74,12 @@ function phraseMatches(text) {
 }
 function renderParagraph(text) { const matches = phraseMatches(text).sort((a, b) => a.start - b.start); let cursor = 0; return matches.map((match) => { const before = tokenize(text.slice(cursor, match.start)); cursor = match.end; return `${before}<span class="phrase" data-phrase="${escapeHTML(match.text)}">${escapeHTML(match.text)}</span>`; }).join("") + tokenize(text.slice(cursor)); }
 function renderText(text, sample = false) {
-  const clean = text.trim(); const paragraphs = clean ? clean.split(/\n\s*\n/).filter(Boolean) : [];
-  readingContent.innerHTML = paragraphs.length ? paragraphs.map((paragraph) => `<p>${renderParagraph(paragraph)}</p>`).join("") : `<p class="empty-reading">Your Romanian text will appear here.</p>`;
-  const words = clean.match(/[\p{L}\p{M}À-ž]+/gu) || []; $("#wordCount").textContent = `${words.length} words`; $("#readingState").textContent = sample ? "sample passage" : clean ? "your passage" : "waiting for text"; sourceInput.value = text; $("#charCount").textContent = `${text.length.toLocaleString()} chars`;
+  // Keep every line break and blank line from the source. The token spans still make
+  // individual words and phrases inspectable, while CSS renders the whitespace as typed.
+  const structured = String(text).replace(/\r\n?/g, "\n");
+  const hasText = structured.trim().length > 0;
+  readingContent.innerHTML = hasText ? `<div class="reading-text">${renderParagraph(structured)}</div>` : `<p class="empty-reading">Your ${getTranslationMode().sourceLabel.toLowerCase()} text will appear here.</p>`;
+  const words = structured.match(/[\p{L}\p{M}À-ž]+/gu) || []; $("#wordCount").textContent = `${words.length} words`; $("#readingState").textContent = sample ? "sample passage" : hasText ? "your passage" : "waiting for text"; sourceInput.value = text; $("#charCount").textContent = `${text.length.toLocaleString()} chars`;
 }
 function clearActive() { readingContent.querySelectorAll(".active").forEach((node) => node.classList.remove("active")); }
 function activate(node) { clearActive(); node?.classList.add("active"); }

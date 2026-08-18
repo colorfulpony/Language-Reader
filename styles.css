@@ -95,6 +95,7 @@ button { cursor: pointer; font-family: inherit; }
 .paper-topline { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 .reading-content { position: relative; z-index: 1; min-height: 400px; padding: 37px 0 50px; color: var(--ink); font: 500 clamp(21px, 2.1vw, 30px)/1.55 Fraunces, Georgia, serif; letter-spacing: -.025em; }
 .reading-content p { margin-bottom: 23px; }
+.reading-text { white-space: pre-wrap; tab-size: 2; }
 .reading-content .word { cursor: pointer; border-radius: 2px; transition: color .18s, background .18s; }
 .reading-content .word:hover { color: var(--terracotta); background: rgba(241,217,207,.72); }
 .reading-content .phrase { padding: 0 1px 2px; background: linear-gradient(transparent 79%, rgba(209,155,69,.46) 79%); }
